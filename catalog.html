@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties — LIVIA</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <a href="index.html" class="logo">LIVIA<span>.</span></a>
+        <nav class="navigation">
+            <a href="index.html">Home</a>
+            <a href="catalog.html" class="active">Properties</a>
+            <a href="index.html#about">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+            <button class="favorites-button" onclick="toggleFavorites()">♡<span class="favorite-count" id="favoriteCount">0</span></button>
+            <button class="header-btn" onclick="openContactModal()">Talk to us</button>
+            <button class="mobile-menu-button" onclick="toggleMobileMenu()">☰</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="section" id="catalog-section">
+        <div class="container">
+            <div class="page-header">
+                <p class="eyebrow">BERLIN · PROPERTY COLLECTION</p>
+                <h1 class="page-title">Find your next<br><i>address.</i></h1>
+            </div>
+            
+            <div class="catalog-toolbar">
+                <button class="filter-button active" data-filter="all">All</button>
+                <button class="filter-button" data-filter="Apartment">Apartments</button>
+                <button class="filter-button" data-filter="House">Houses</button>
+                <button class="filter-button" data-filter="under700">Under €700k</button>
+                <button class="filter-button" data-filter="3beds">3+ bedrooms</button>
+                <select class="sort-select" id="sortSelect">
+                    <option value="default">Sort: Featured</option>
+                    <option value="low">Price: Low to high</option>
+                    <option value="high">Price: High to low</option>
+                </select>
+                <span class="results-count" id="resultsCount">0 properties</span>
+            </div>
+
+            <div class="properties-grid" id="catalogGrid"></div>
+        </div>
+    </section>
+
+    <section class="property-detail hidden" id="detail-section">
+        <div class="container">
+            <a href="#catalog" class="back-button">← Back to properties</a>
+            
+            <div class="gallery">
+                <div class="gallery-image"><img id="detailImage1" src="" alt=""></div>
+                <div class="gallery-image"><img id="detailImage2" src="" alt=""></div>
+                <div class="gallery-image"><img id="detailImage3" src="" alt=""></div>
+            </div>
+            
+            <div class="detail-layout">
+                <div>
+                    <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+    <div>
+        <p class="eyebrow" id="detailLocation"></p>
+        <h1 class="detail-title" id="detailName">Loading...</h1>
+        <p class="detail-address" id="detailAddress"></p>
+    </div>
+    
+    <button id="detailFavoriteBtn" class="favorite" style="position: static; width: 55px; height: 55px; font-size: 26px; border: 1px solid var(--line); margin-top: 20px;" onclick="toggleDetailFavorite(event)">
+        ♡
+    </button>
+</div>
+                    
+                    <div class="specifications">
+                        <div class="specification"><strong id="detailArea"></strong><span>Living area</span></div>
+                        <div class="specification"><strong id="detailBeds"></strong><span>Bedrooms</span></div>
+                        <div class="specification"><strong id="detailBaths"></strong><span>Bathrooms</span></div>
+                        <div class="specification"><strong id="detailYear"></strong><span>Built</span></div>
+                    </div>
+                    
+                    <h2 class="detail-heading">Quiet luxury in the heart of Berlin.</h2>
+                    <p class="detail-description">A carefully restored property combining original architectural details with contemporary living.</p>
+                    <p class="detail-description">The property has been renovated with natural materials and a restrained palette.</p>
+                    <div class="map" id="detailMap" style="padding: 0; overflow: hidden;"></div>
+                </div>
+                
+                <aside class="viewing-card">
+                    <span class="viewing-label">FOR SALE</span>
+                    <h2 class="viewing-price" id="detailPrice"></h2>
+                    <p class="property-location">Private viewing available</p>
+                    
+                    <form class="viewing-form" onsubmit="requestViewing(event)">
+                        <div class="form-group"><label>Your name</label><input required id="viewingName" placeholder="Jane Smith"></div>
+                        <div class="form-group"><label>Email</label><input required type="email" id="viewingEmail" placeholder="jane@example.com"></div>
+                        <div class="form-group"><label>Preferred date</label><input required type="date"></div>
+                        <div class="form-group"><label>Message</label><textarea placeholder="I'd like to arrange a viewing..."></textarea></div>
+                        <button class="btn form-submit">Request a viewing →</button>
+                        <p id="viewingSuccess" class="form-success"></p>
+                    </form>
+                </aside>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div class="modal" id="lightboxModal">
+    <button class="modal-close" style="color: white; font-size: 40px; right: 25px; top: 20px;" onclick="closeLightbox()">×</button>
+    <img id="lightboxImage" src="" alt="" style="max-width: 90%; max-height: 90vh; object-fit: contain; border-radius: 4px; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+</div>
+
+<aside class="favorites-panel" id="favoritesPanel"><button class="modal-close" onclick="toggleFavorites()">×</button><h2>Saved properties</h2><div id="favoritesList"></div></aside>
+<div class="modal" id="contactModal"><div class="modal-content"><button class="modal-close" onclick="closeContactModal()">×</button><h2 class="modal-title">Let's talk.</h2><p class="modal-description">Tell us what you're looking for and one of our advisors will get back to you.</p><form onsubmit="quickContact(event)"><div class="form-group"><label>Name</label><input required placeholder="Your name"></div><div class="form-group"><label>Email</label><input required type="email" placeholder="you@example.com"></div><div class="form-group"><label>What can we help with?</label><select><option>I'm looking to buy</option><option>I'm looking to sell</option><option>Property valuation</option><option>General question</option></select></div><button class="btn" style="width:100%">Send enquiry →</button><p id="quickSuccess" class="form-success"></p></form></div></div>
+<div class="toast" id="toast"></div>
+<footer class="footer container"><div class="logo">LIVIA<span>.</span></div><span>Modern real estate for modern living.</span><span>© 2026 LIVIA</span></footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
